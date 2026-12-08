@@ -1,0 +1,64 @@
+# Diabetes 
+
+# Diabetes Prediction Using Machine Learning
+
+## Project Overview
+
+This project focuses on developing a machine learning-based system to predict the likelihood of diabetes using patient health information. It explores and compares different machine learning classification algorithms to identify a suitable predictive model.
+
+The selected model is integrated into a web application developed using Flask, allowing users to enter health-related information and receive a prediction.
+
+## Technologies Used
+
+- **Programming Language:** Python
+- **Machine Learning:** Scikit-learn
+- **Data Analysis:** Pandas, NumPy
+- **Data Visualisation:** Matplotlib, Seaborn
+- **Web Framework:** Flask
+- **Frontend:** HTML and CSS
+- **Development Environment:** Jupyter Notebook and Visual Studio Code
+
+## Machine Learning Algorithms
+
+The project investigates the following classification algorithms:
+
+- Logistic Regression
+- Decision Tree
+- Random Forest
+- K-Nearest Neighbours (KNN)
+- Support Vector Machine (SVM)
+- Naive Bayes
+- Gradient Boosting
+
+## Key Features
+
+- Diabetes dataset exploration and preprocessing.
+- Exploratory Data Analysis (EDA).
+- Machine learning model training and comparison.
+- Model performance evaluation.
+- Flask-based web application.
+- User input and diabetes prediction functionality.
+
+## Project Objective
+
+The main objective is to investigate how machine learning techniques can support diabetes risk prediction and demonstrate the integration of a predictive model into a user-friendly web application.
+
+## Disclaimer
+
+This project is developed for educational and research purposes. Its predictions are not a medical diagnosis and should not replace professional medical advice.
+
+A project workspace for developing a diabetes prediction application.
+
+## Project structure
+
+- `app/` — application source code, static assets, and templates
+- `data/` — raw and cleaned datasets
+- `docs/` — project documentation and assets
+- `models/` — saved or exported machine-learning models
+- `notebooks/` — exploratory analysis and experiments
+- `screenshots/` — application screenshots
+- `scripts/` — project utility scripts
+
+## Status
+
+This repository currently contains the initial project structure. Setup, data preparation, model training, and application run instructions will be added as those workflows are implemented.
