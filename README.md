@@ -62,3 +62,15 @@ A project workspace for developing a diabetes prediction application.
 ## Status
 
 This repository currently contains the initial project structure. Setup, data preparation, model training, and application run instructions will be added as those workflows are implemented.
+
+# Planning & data understanding
+
+The planning and initial data-understanding stage is documented in the [data profiling notebook](notebooks/01_data_profiling.ipynb). In this stage, I:
+
+- Defined the initial objectives for exploring the diabetes dataset before modelling.
+- Loaded the raw CSV file from `data/raw/Raw_data_diabetes.csv`.
+- Inspected the dataset structure, column names, data types, and sample records.
+- Profiled descriptive statistics, missing values, exact duplicate rows, and the `Outcome` target distribution.
+- Reviewed zero values in selected measurements as potential data-quality questions, without assuming they are missing or changing the raw data.
+- Created visualizations to explore feature distributions and numeric relationships.
+
