@@ -74,4 +74,17 @@ The planning and initial data-understanding stage is documented in the [data pro
 - Reviewed zero values in selected measurements as potential data-quality questions, without assuming they are missing or changing the raw data.
 - Created visualizations to explore feature distributions and numeric relationships.
 
-# Data profiling
+## Data profiling results
+
+The [data profiling notebook](notebooks/01_data_profiling.ipynb) contains the detailed tables and visualizations. The raw dataset has 2,000 rows and 9 columns, with no missing values. It contains 1,256 exact duplicate rows (62.8%), which should be reviewed before modelling.
+
+The notebook also reports zero-valued clinical measurements and flags IQR outliers for investigation; neither is automatically treated as invalid or removed. The target distribution is 1,316 records with `Outcome = 0` and 684 with `Outcome = 1`.
+
+## Data cleaning and preparation
+
+Run `python scripts/clean_data.py` to regenerate the cleaned dataset and report:
+
+- [Cleaned dataset](data/cleaned/diabetes_cleaned.csv)
+- [Cleaning report](docs/data_cleaning_report.md)
+
+The script removes exact duplicate rows, converts zero sentinels in selected clinical measurements to missing values, validates numeric predictors and binary target labels, and normalizes data types. Missing predictor values remain in the output for imputation within a training-only preprocessing pipeline.
