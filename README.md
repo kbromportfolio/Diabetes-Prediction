@@ -74,3 +74,4 @@ The planning and initial data-understanding stage is documented in the [data pro
 - Reviewed zero values in selected measurements as potential data-quality questions, without assuming they are missing or changing the raw data.
 - Created visualizations to explore feature distributions and numeric relationships.
 
+# Data profiling
