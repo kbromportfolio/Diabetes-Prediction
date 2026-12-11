@@ -117,3 +117,20 @@ Potential IQR outliers are reported for investigation rather than automatically 
 
 # Feature preparation and train-test split
 
+The [feature preparation notebook](notebooks/03_feature_preparation.ipynb) separates the target variable from the predictor variables and prepares the data for machine-learning modelling.
+
+The preparation process includes:
+
+- Loading the cleaned diabetes dataset and verifying the predictor and target columns.
+- Separating `Outcome` as the binary target variable and the remaining columns as features.
+- Checking data types, unique values, and missing values for every predictor.
+- Confirming that the cleaned predictors are numeric, so categorical encoding is not required.
+- Creating an 80% training subset and a 20% test subset with a reproducible random state.
+- Applying stratification to preserve the distribution of `Outcome` in both subsets.
+- Using median imputation to replace missing predictor values.
+- Adding missing-value indicators so that the model can retain missingness information.
+- Applying standard scaling after imputation so that predictors are placed on comparable scales.
+- Fitting imputation and scaling only on the training data and applying the fitted transformation to the test data.
+- Verifying row separation, target classes, and the absence of missing values in prepared arrays.
+
+This workflow prevents data leakage because test-set information is not used to calculate imputation values or scaling parameters.
