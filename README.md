@@ -88,3 +88,32 @@ Run `python scripts/clean_data.py` to regenerate the cleaned dataset and report:
 - [Cleaning report](docs/data_cleaning_report.md)
 
 The script removes exact duplicate rows, converts zero sentinels in selected clinical measurements to missing values, validates numeric predictors and binary target labels, and normalizes data types. Missing predictor values remain in the output for imputation within a training-only preprocessing pipeline.
+
+# Exploratory Data Analysis
+
+The [exploratory data analysis notebook](notebooks/02_exploratory_data_analysis.ipynb) analyses the cleaned diabetes dataset using Pandas, NumPy, Matplotlib, and Seaborn. It explores the data without modifying the source values or applying imputation.
+
+The notebook performs the following analysis:
+
+- Displays the dataset structure, data types, first records, descriptive statistics, and target distribution.
+- Compares feature statistics for patients with `Outcome = 0` and `Outcome = 1`.
+- Reviews missing values and visualises their number and percentage for each predictor.
+- Creates histograms and density plots for all numeric predictors and a count plot for pregnancies.
+- Produces outcome-specific boxplots to compare medians and spread between the two target classes.
+- Calculates point-biserial correlations and class-conditional standardized mean differences.
+- Generates a pairwise Pearson correlation heatmap to examine relationships between predictors and the target.
+- Visualises relationships between glucose, BMI, age, and insulin using a pair plot.
+- Examines pregnancies through count and percentage cross-tabulations with the diabetes outcome.
+- Applies the IQR rule to identify and report potential outliers without removing observations.
+- Summarises the key findings and modelling implications.
+
+## EDA findings
+
+The cleaned dataset contains 744 records and has a target distribution of 491 records with `Outcome = 0` and 253 records with `Outcome = 1`. The class imbalance means that accuracy alone should not be the main model-evaluation metric.
+
+The analysis highlights Glucose and BMI as important variables for investigating diabetes-related differences between outcome classes. Insulin and SkinThickness have substantial missing values after the cleaning process, while the remaining predictors have lower or no missing values. Relationships and correlations were assessed with pairwise-complete observations so that available data was retained.
+
+Potential IQR outliers are reported for investigation rather than automatically deleted. Missing values and outliers remain options for careful, training-only preprocessing rather than being removed during EDA.
+
+# Feature preparation and train-test split
+
