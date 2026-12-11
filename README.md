@@ -134,3 +134,11 @@ The preparation process includes:
 - Verifying row separation, target classes, and the absence of missing values in prepared arrays.
 
 This workflow prevents data leakage because test-set information is not used to calculate imputation values or scaling parameters.
+
+# Machine learning model development
+
+The [model development notebook](notebooks/04_model_development.ipynb) trains and compares Logistic Regression, Decision Tree, Random Forest, K-Nearest Neighbours, Support Vector Machine, Naive Bayes, and Gradient Boosting classifiers.
+
+Each classifier is evaluated in a preprocessing pipeline using stratified five-fold cross-validation on the training split. The notebook ranks candidates by mean cross-validated ROC-AUC, then evaluates the selected pipeline once on the held-out test split using accuracy, balanced accuracy, precision, recall, F1-score, ROC-AUC, a classification report, a confusion matrix, and an ROC curve. The imputer and scaler are fit inside each pipeline to prevent data leakage.
+
+Run all cells in the notebook from the project root (or a descendant directory). It saves the selected fitted pipeline, including its preprocessing steps, to `models/selected_diabetes_classifier.joblib`. The notebook's predictions are for educational purposes and are not a medical diagnosis.
